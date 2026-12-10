@@ -52,7 +52,7 @@ def unzip_gz_files(source_directory, destination_directory, pair_identifier=''):
     # Iterate over all .gz files in the source directory
     for gz_file_path in source_path.glob("*.gz"):
         # Construct the output filename: remove '.gz' and replace 'emref' with pair_identifier_complex
-        output_filename = gz_file_path.stem.replace("emref", pair_identifier + "_complex")
+        output_filename = gz_file_path.stem.replace("emref", "_".join(pair_identifier, "complex"))
         output_filepath = destination_path / output_filename
 
         # Open the gzipped file for reading in binary mode and the output file for writing in binary mode
